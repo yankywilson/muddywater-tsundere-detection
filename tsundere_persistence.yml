@@ -1,0 +1,18 @@
+title: Persistence Run Key Referencing Node.js or .js (Tsundere/MuddyWater)
+id: 9e5b1f02-4c7a-46d9-a1e8-8b3d0c2f6745
+status: experimental
+description: Creation/modification of a Run key whose value references node or a .js file (T1547.001).
+references:
+  - https://github.com/yaakovwilson/muddywater-detection
+author: Yaakov Wilson
+date: 2026/06/04
+tags: [attack.persistence, attack.t1547.001]
+logsource: {category: registry_set, product: windows}
+detection:
+  selection:
+    TargetObject|contains: '\Software\Microsoft\Windows\CurrentVersion\Run'
+    Details|contains: ['node','.js']
+  condition: selection
+falsepositives:
+  - Legitimate Node.js applications installing autostart entries
+level: medium

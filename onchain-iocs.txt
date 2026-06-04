@@ -1,0 +1,35 @@
+###############################################################################
+# MuddyWater — ON-CHAIN IOCs (Ethereum mainnet)   Updated: 2026-06-04
+# EtherHiding dead-drop resolver family = MITRE T1102.001
+# [NEW] = first published here   [DISC] = previously disclosed
+###############################################################################
+
+## --- Best on-chain IOC: the shared event topic --------------------------
+# Every resolver emits this StringChanged topic on each C2 update.
+# This is the campaign-wide anchor that links the whole contract family.
+StringChanged topic : 0x3ca6280dac32fee85e9d3d81188d59eed7e4966e5b3df13a910924cf6ade2d47   [NEW as family-wide]
+
+## --- Function selectors -------------------------------------------------
+getString(address) : 0x7d434425    # bot reads C2 (eth_call)
+setString(string)  : 0x7fcaf666    # operator writes C2
+# Resolver disguised as an ERC-20 token with these two methods. solc v0.8.30.
+
+## --- Resolver contract family -------------------------------------------
+# contract                                      -> C2                         query-arg                 wave
+0x2B77671cfEE4907776a95abbb9681eee598c102E      ws://185.236.25.119:3001      0x002E9Eb388CBd72bad2e1409306af719D0DB15e4   Dec2025  [DISC]
+0x1EFabA28...274c4                               ws://85.90.197.26:3001        0xb529d883...             Aug2025  [NEW]
+0x242dD78E...570c7                               ws://45.153.34.146:3001       0x99f6DeB2...             May2025  [NEW]
+0x2D5B0827...082d0                               ws://45.140.17.123:3001 + ws://77.93.155.167:3001  0x998157D6...  Aug2025  [NEW]
+0x376Ae407...7D21b                               ws://45.140.17.123:3001 (ws+wss)  0x7d7D4260...        Aug2025  [NEW]
+0xD45dDb99...9857E                               ws://104.219.234.251:3001     0x1faE6f5D...             Aug2025  [NEW]
+0xE5104E46...4F82f                               ws://67.220.74.132:3001       0xA7352Ae7...             Aug2025  [NEW]
+
+# NOTE: sibling addresses/args held truncated. Recover full values by
+# enumerating logs for the StringChanged topic above (one query-arg per contract).
+
+## --- Architecture notes -------------------------------------------------
+# - One resolver contract + one unique query-arg per C2 host.
+# - Fresh contract deployed per host (not value rotation) -> primary contract
+#   has never changed since Dec 2025, incl. post-disclosure.
+# - Deployment waves: May 2025 -> Aug 2025 -> Dec 2025.
+# - Reads are free/passive; the operator does not observe them.

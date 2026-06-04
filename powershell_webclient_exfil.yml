@@ -1,0 +1,22 @@
+title: PowerShell WebClient.UploadFile Bulk Exfiltration (MuddyWater)
+id: 6a2d4f19-0c83-4b57-8e1a-2f7b9d3c6e40
+status: experimental
+description: >
+  PowerShell using System.Net.WebClient.UploadFile to POST files to an external host, often in a
+  loop over file shares and frequently to a "/success" endpoint or :10443 — MuddyWater's
+  side-channel exfiltration (T1048/T1567). Requires Script Block Logging.
+references:
+  - https://github.com/yaakovwilson/muddywater-detection
+author: Yaakov Wilson
+date: 2026/06/04
+tags: [attack.exfiltration, attack.t1048, attack.t1567]
+logsource: {product: windows, category: ps_script}
+detection:
+  selection:
+    ScriptBlockText|contains|all: ['System.Net.WebClient','UploadFile']
+  selection_sink:
+    ScriptBlockText|contains: ['/success',':10443','amazonaws.com','putio','wasabi']
+  condition: selection and selection_sink
+falsepositives:
+  - Legitimate file-upload automation; validate destination
+level: high

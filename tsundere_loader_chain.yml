@@ -1,0 +1,26 @@
+title: Tsundere Loader / Node.js Launch From User-Writable Path (MuddyWater)
+id: 2d8c6e15-9a47-4b03-8c1f-6e0b2a7d9f31
+status: experimental
+description: >
+  The Tsundere launch chain: a script host (wscript/powershell) starting node.exe, or node.exe
+  running a .js from a user-writable path, or the known loader/launcher/bot filenames directly.
+references:
+  - https://github.com/yaakovwilson/muddywater-detection
+author: Yaakov Wilson
+date: 2026/06/04
+tags: [attack.execution, attack.t1059.001, attack.t1059.007]
+logsource: {category: process_creation, product: windows}
+detection:
+  selection_known_names:
+    CommandLine|contains: ['reset.ps1','VfZUSQi6oerKau.js','sysuu2etiprun.js','\AppData\Local\Nodejs\']
+  selection_node_userpath:
+    Image|endswith: '\node.exe'
+    CommandLine|contains: ['\AppData\','\Temp\','\ProgramData\']
+    CommandLine|endswith: '.js'
+  selection_script_spawns_node:
+    ParentImage|endswith: ['\wscript.exe','\cscript.exe','\powershell.exe']
+    Image|endswith: '\node.exe'
+  condition: selection_known_names or selection_node_userpath or selection_script_spawns_node
+falsepositives:
+  - Developer workstations running local Node projects from AppData/Temp (scope to servers)
+level: high
