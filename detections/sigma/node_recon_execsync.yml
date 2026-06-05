@@ -1,0 +1,20 @@
+title: Node.js Spawning Host-Fingerprinting Recon Commands (Tsundere/MuddyWater)
+id: f4a07c9b-1e62-4d38-bb9a-7c2f5e081a44
+status: experimental
+description: >
+  node.exe spawning native discovery utilities. The Tsundere implant uses execSync() to
+  fingerprint the host on first check-in; a rapid cluster under one node.exe parent is the tell.
+references:
+  - https://github.com/yaakovwilson/muddywater-detection
+author: Yaakov Wilson
+date: 2026/06/04
+tags: [attack.discovery, attack.execution, attack.t1059.007]
+logsource: {category: process_creation, product: windows}
+detection:
+  selection_parent: {ParentImage|endswith: '\node.exe'}
+  selection_recon:
+    Image|endswith: ['\systeminfo.exe','\whoami.exe','\ipconfig.exe','\tasklist.exe','\net.exe','\net1.exe','\nltest.exe','\wmic.exe']
+  condition: selection_parent and selection_recon
+falsepositives:
+  - Node-based admin/monitoring tools that shell out to system utilities
+level: high

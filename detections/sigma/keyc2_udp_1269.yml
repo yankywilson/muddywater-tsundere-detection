@@ -1,0 +1,20 @@
+title: KeyC2 Custom UDP/1269 Beacon (MuddyWater)
+id: 8b41e0d6-2a95-4c38-9d7f-1e6c0b4a92f5
+status: experimental
+description: >
+  Outbound UDP to port 1269 — the non-standard port of MuddyWater's KeyC2 custom binary protocol
+  (T1095, T1571). 1269 is not a standard service port; external egress on it is suspicious.
+references:
+  - https://github.com/yaakovwilson/muddywater-detection
+author: Yaakov Wilson
+date: 2026/06/04
+tags: [attack.command_and_control, attack.t1095, attack.t1571]
+logsource: {category: network_connection, product: windows}
+detection:
+  selection: {Protocol: udp, DestinationPort: 1269, Initiated: 'true'}
+  filter_internal:
+    DestinationIp|startswith: ['10.','192.168.','127.','169.254.','172.16.','172.17.','172.18.','172.19.','172.2','172.30.','172.31.']
+  condition: selection and not filter_internal
+falsepositives:
+  - Rare; 1269 is not a common service port
+level: high

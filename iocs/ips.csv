@@ -1,0 +1,14 @@
+ip,role,framework,asn,provider,country,status,source,first_seen
+185.236.25.119,C2 + operator panel,Tsundere,AS400992,ZhouyiSat/JaJoJoo LLC,ES(geo),LIVE,disclosed,2025-12
+45.153.34.146,C2 listener (no panel),Tsundere,AS51396,PFCLOUD/VMHeaven.io,NL,LIVE,NEW,2025-05
+85.90.197.26,FRP relay (ex-C2),Tsundere->FRP,AS8254,ROUTE95/GREEN FLOID,GR,LIVE-relay,NEW,2025-08
+45.140.17.123,C2,Tsundere,AS58061,Scalaxy,NL,dormant,NEW,2025-08
+77.93.155.167,C2,Tsundere,AS401479,Database Mart,US,dormant,NEW,2025-08
+104.219.234.251,C2,Tsundere,AS27176,DataWagon,US,recycled-validate,NEW,2025-08
+67.220.74.132,C2,Tsundere,AS63023,GTHost,US,recycled-validate,NEW,2025-08
+193.17.183.126,C2 (reported never enumerated),Tsundere,,,,unknown,disclosed,
+162.0.230.185,core C2 / open dir :8881,Olalampo/KeyC2,,NameCheap,,re-validate,disclosed,
+209.74.87.100,open directory :8000,Olalampo,,NameCheap,,re-validate,disclosed,
+157.20.182.49,Flask exfil :10443 / Sliver :31337,exfil,AS136557,Hosterdaddy,,re-validate,disclosed,
+18.223.24.218,AWS EC2 exfil,exfil,,Amazon AWS,US,re-validate,disclosed,
+194.11.246.101,C&C (ESET) / in Fortinet exploit,initial-access,,,,re-validate,disclosed,

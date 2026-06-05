@@ -1,0 +1,20 @@
+title: Neo-reGeorg / ASPX Webshell Behavior (MuddyWater)
+id: 3f0b9c52-8d41-4e6a-b127-9c4f0a2e85b3
+status: experimental
+description: >
+  Web-server worker process (w3wp.exe / aspnet) spawning a shell, consistent with a deployed
+  ASPX webshell such as Neo-reGeorg used by MuddyWater for SOCKS pivoting (T1505.003).
+references:
+  - https://github.com/yaakovwilson/muddywater-detection
+author: Yaakov Wilson
+date: 2026/06/04
+tags: [attack.persistence, attack.t1505.003]
+logsource: {category: process_creation, product: windows}
+detection:
+  selection:
+    ParentImage|endswith: ['\w3wp.exe','\aspnet_wp.exe','\httpd.exe']
+    Image|endswith: ['\cmd.exe','\powershell.exe','\net.exe','\whoami.exe']
+  condition: selection
+falsepositives:
+  - Some web apps legitimately shell out; validate the parent web app
+level: high

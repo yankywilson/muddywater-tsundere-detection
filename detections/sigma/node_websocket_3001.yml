@@ -1,0 +1,23 @@
+title: Node.js Cleartext WebSocket to External tcp/3001 (Tsundere/MuddyWater C2)
+id: b93f2d17-6c84-4a55-8f0e-3d7a91e4c6b2
+status: experimental
+description: >
+  node.exe initiating an outbound connection to an EXTERNAL host on tcp/3001 — the Tsundere
+  cleartext WebSocket C2 channel (T1071.001). Highest fidelity following an Ethereum RPC lookup
+  or when targeting a known C2 IP.
+references:
+  - https://github.com/yaakovwilson/muddywater-detection
+author: Yaakov Wilson
+date: 2026/06/04
+tags: [attack.command_and_control, attack.t1071.001]
+logsource: {category: network_connection, product: windows}
+detection:
+  selection: {Image|endswith: '\node.exe', Initiated: 'true', DestinationPort: 3001}
+  filter_internal:
+    DestinationIp|startswith: ['10.','192.168.','127.','169.254.','172.16.','172.17.','172.18.','172.19.','172.2','172.30.','172.31.']
+  known_c2:
+    DestinationIp: ['185.236.25.119','45.153.34.146','85.90.197.26','45.140.17.123','77.93.155.167','104.219.234.251','67.220.74.132','193.17.183.126']
+  condition: (selection and not filter_internal) or known_c2
+falsepositives:
+  - Node apps legitimately using tcp/3001 to an external service (rare; tune per environment)
+level: high

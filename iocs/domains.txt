@@ -1,0 +1,14 @@
+###############################################################################
+# MuddyWater — DOMAIN IOCs                       Updated: 2026-06-04
+# All [DISC] (previously disclosed). Reg tradecraft: NameCheap, registrant
+# Iceland, created weeks before use, Cloudflare-fronted (real IP via cert).
+###############################################################################
+
+www.xt24.com            # open directory (found via SHA256 pivot)
+codefusiontech.org
+miniquest.org
+promoverse.org
+jerusalemsolutions.com
+netvigil.org            # served the "We'll Be Back Soon" splash
+nomercys.it.com
+rufusum0.pserver.space  # rDNS of FRP relay 85.90.197.26  [NEW]

@@ -1,0 +1,65 @@
+###############################################################################
+# MuddyWater — NETWORK IOCs / signatures        Updated: 2026-06-04
+# [NEW] = first published here   [DISC] = previously disclosed
+###############################################################################
+
+## --- C2 transports by framework -----------------------------------------
+Tsundere   : cleartext WebSocket, tcp/3001          ws://<ip>:3001
+KeyC2      : custom binary, UDP/1269                                     [DISC]
+PersianC2  : HTTP polling, JSON API (port varies)                       [DISC]
+ArenaC2    : HTTP POST, AES-256-CBC, "ArenaReport" decoy (port varies)  [DISC]
+FRP relay  : frps 0.65.0, tcp/8080                  85.90.197.26:8080   [NEW]
+
+## --- Cleartext WebSocket C2 endpoints (live) ----------------------------
+ws://185.236.25.119:3001
+ws://45.153.34.146:3001          [NEW]
+
+## --- Public Ethereum RPC endpoints (dead-drop lookup) --------------------
+# Benign alone; suspicious from server-side node.exe paired with :3001.
+eth.llamarpc.com
+mainnet.gateway.tenderly.co
+rpc.flashbots.net
+rpc.mevblocker.io
+eth-mainnet.public.blastapi.io
+ethereum-rpc.publicnode.com
+rpc.payload.de
+mainnet.eth.cloud.ava.do
+eth.drpc.org
+eth.merkle.io
+
+## --- ArenaC2 decoy endpoints --------------------------------------------
+GET  /                 -> "ArenaReport" decoy news page
+POST /redirect         -> stager
+POST /sort             -> registration (session/auth token)
+POST /deliver          -> tasking
+POST /deliver/0..6     -> result channels (/deliver/6 = ConsoleApplicationen.exe)
+
+## --- Exfiltration signatures --------------------------------------------
+POST /success          -> file-upload receiver (Flask web.py)
+:10443                 -> Flask exfil listener (157.20.182.49)           [DISC]
+ec2-18-223-24-218.us-east-2.compute.amazonaws.com:443/success           [DISC]
+rclone remotes: wasabi* , putio:                                        [DISC]
+
+## --- FRP relay cert (85.90.197.26:8080) [NEW] ---------------------------
+cert SHA256 : f538155177d9321665a29920933f124ac9edda4e54e6c5002546f917c44848eb
+cert SPKI   : 8806818a8f09f0352e29b7152afb2ab3b1e1fc57ca318cefe12e483a3a893d27
+rDNS        : rufusum0.pserver.space
+
+## --- Operator panel fingerprints (185.236.25.119 deployment ONLY) -------
+# Per-deployment; NOT reused on 45.153.34.146. Absence does not clear a host.
+HTTP title        : Tsundere Netto
+nginx version     : nginx/1.27.4
+Next.js build-ID  : G072H3a1MQpdtoq3Hnw9V
+HTTP body SHA256  : 41f7e3a8216814801493b07b50cbd54ac2dae2af8a91f6042175490ee1f3877c
+ETag              : uscnqjhspj5il
+favicon hash      : 0b3bf435
+RDP cert SHA256   : f4f59913d8cc4c54272f37d1718ab01fdba37711cde7ccee47350019dbedb4ec
+JS chunks         : 9c23f44fff36548a.js  cbd55ab9639e1e66.js  6740f161f60c6ab5.js
+auth error schema : POST /api/auth/login -> {"error":"User not found.","code":20003}
+note              : :443 dead (accepts TCP, sends 0 bytes, FINs) -> cleartext fallback on :80/:3001
+
+## --- Hosting clusters -----------------------------------------------------
+AS400992  ZhouyiSat / JaJoJoo LLC     185.236.25.0/24   bulletproof (ES geo)
+AS51396   PFCLOUD / VMHeaven.io       45.153.34.0/24    bulletproof (NL)     [NEW]
+AS8254    ROUTE95 / GREEN FLOID       85.90.197.0/24    FRP relay (GR)       [NEW]
+AS136557  Hosterdaddy                 157.20.182.x      exfil/sideload       [DISC]

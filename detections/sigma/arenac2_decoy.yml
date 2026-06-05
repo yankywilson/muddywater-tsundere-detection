@@ -1,0 +1,21 @@
+title: ArenaC2 "ArenaReport" Decoy / Tasking Endpoints (MuddyWater)
+id: 0d7c3b81-5e29-46af-9b04-7a1f2c8e6d59
+status: experimental
+description: >
+  Proxy/web logs showing the ArenaC2 endpoint set (/sort, /deliver, /redirect) or the
+  "ArenaReport" decoy page on a bare IP — MuddyWater's FastAPI/uvicorn AES-256-CBC C2 (T1071.001).
+references:
+  - https://github.com/yaakovwilson/muddywater-detection
+author: Yaakov Wilson
+date: 2026/06/04
+tags: [attack.command_and_control, attack.t1071.001, attack.t1573.001]
+logsource: {category: proxy}
+detection:
+  selection_endpoints:
+    cs-uri-stem: ['/sort','/deliver','/deliver/0','/deliver/1','/deliver/6','/redirect']
+  selection_decoy:
+    c-content|contains: 'ArenaReport'
+  condition: selection_endpoints or selection_decoy
+falsepositives:
+  - Unrelated apps that happen to use /sort or /deliver; corroborate with decoy or server header
+level: medium

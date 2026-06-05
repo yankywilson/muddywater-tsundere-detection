@@ -1,0 +1,22 @@
+title: FortiGate Rogue Admin Account "FortiSetup" (MuddyWater Initial Access)
+id: c1a6f3e8-7b24-4d91-9f02-5a8e3c6b1d77
+status: experimental
+description: >
+  MuddyWater's modified watchTowr FortiOS PoC creates a persistent local super-admin named
+  FortiSetup (profile super_admin, vdom root) after exploiting CVE-2024-55591. Any admin account
+  by this name is a strong compromise indicator (T1136.001).
+references:
+  - https://github.com/yaakovwilson/muddywater-detection
+author: Yaakov Wilson
+date: 2026/06/04
+tags: [attack.persistence, attack.t1136.001, attack.initial_access, attack.t1190]
+logsource: {product: fortinet, service: fortigate}
+detection:
+  selection:
+    msg|contains: 'FortiSetup'
+  selection_admin:
+    keyword: ['config system admin', 'super_admin']
+  condition: selection or selection_admin
+falsepositives:
+  - None expected. No legitimate admin should be named FortiSetup.
+level: critical
